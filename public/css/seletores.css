@@ -3,11 +3,101 @@
     margin: 0;
 }
 
-.content ul.demo>li {
-    border-left: 2px solid transparent;
-    background-color: #F0F0F0;
+.content ul.demo > li {
+    padding: 0.5rem;
+    margin-bottom: 0.5rem;
+    transition: background-color 0.3s ease;
+}
+
+/* Estado selecionado */
+.content ul.demo > li.selected {
+    border-left: 1px solid #000;
+    background-color: #00FF00;
+}
+
+/* 1. Retângulo amarelo - fundo amarelo */
+.content ul.demo > li.exemplo {
+    background-color: yellow;
+}
+
+/* 2. Retângulo vermelho - texto vermelho para #unico */
+.content ul.demo > li#unico {
+    color: red;
+}
+
+/* 3. Retângulo verde - sublinhado para data-type="attr" */
+.content ul.demo > li[data-type="attr"] {
+    text-decoration: underline;
+}
+
+/* 4. Retângulo branco - itálico para data-role="user" */
+.content ul.demo > li[data-role~="user"] {
+    font-style: italic;
+}
+
+/* 5. Retângulo cinza claro - aumentar fonte */
+.content ul.demo > li:nth-child(5) {
+    font-size: 1.4em;
+}
+
+/* 6. Retângulo cinza claro - borda azul */
+.content ul.demo > li:nth-child(6) {
+    border: 2px solid blue;
     padding: 8px;
-    margin-bottom: 2px;
+    border-radius: 4px;
+}
+
+/* 7. Retângulo cinza escuro - fundo cinza para .ativo */
+.content ul.demo > li.ativo {
+    background-color: #808080;
+}
+
+/* 8. Retângulo branco - apenas o span em negrito */
+.content ul.demo > li span {
+    font-weight: bold;
+}
+
+/* 9. Retângulo azul escuro - texto em maiúsculas para .especial.destaque */
+.content ul.demo > li.especial.destaque {
+    text-transform: uppercase;
+}
+
+/* 10. Retângulo verde - texto verde para lang="pt-br" */
+.content ul.demo > li[lang="pt-br"] {
+    color: green;
+}
+
+/* 11. Texto em itálico quando title começa com "começa" */
+.content ul.demo > li:nth-child(11) {
+    font-style: italic;
+    background: none !important;  /* Força a remoção de qualquer background */
+}
+
+/* 12. Fundo rosa quando title termina com "com" */
+.content ul.demo > li:nth-child(12) {
+    background-color: pink;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    main {
+        flex-direction: column;
+    }
+    
+    aside {
+        width: 100%;
+    }
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    main {
+        flex-direction: column;
+    }
+
+    aside {
+        width: 100%;
+    }
 }
 
 .content ul.demo>li.selected {
